@@ -1,15 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f3ed;
+  --foreground: #0f172a;
+  --accent: #1b8a5a;
+  --surface: #ffffff;
+  --border: #e5e7eb;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: #0b3b2c;
+  --color-pine: #125b3b;
+  --color-moss: #1f7f5f;
+  --color-teal: #1fb59c;
+  --color-earth: #b0793b;
+  --color-sand: #f2ebe0;
+  --color-ink: #0f172a;
+  --font-sans: var(--font-inter);
+  --font-alt: var(--font-dm-sans);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,7 +30,47 @@
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #e7f4ec 0, transparent 35%),
+    radial-gradient(circle at 80% 0%, #d9efe6 0, transparent 25%),
+    linear-gradient(180deg, #f9f6f0 0%, #eef3ec 100%);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(27, 138, 90, 0.18);
+  color: #0b3b2c;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.section-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.grid-accent {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(17, 94, 59, 0.12) 1px, transparent 0);
+  background-size: 36px 36px;
+  opacity: 0.5;
+  pointer-events: none;
 }
